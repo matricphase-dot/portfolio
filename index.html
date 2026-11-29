@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Mehra — Full-Stack & AI Developer | Mumbai</title>
+<meta name="description" content="Full-stack & AI developer in Mumbai. 12+ live deployed projects: e-commerce systems, AI chatbots, mobile apps, SaaS dashboards. Available for freelance.">
+<style>
+  :root{
+    --bg:#0b1020; --bg2:#111832; --card:#141b38; --card2:#1a2346;
+    --text:#eef1fa; --muted:#9aa5c4; --accent:#2dd4bf; --accent2:#60a5fa;
+    --grad:linear-gradient(90deg,#2dd4bf,#60a5fa); --border:#232e5c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* NAV */
+  nav{position:sticky;top:0;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);z-index:50}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:20px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .navlinks{display:flex;gap:22px}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .2s}
+  .navlinks a:hover{color:var(--accent)}
+  .navbtn{background:var(--grad);color:#08101c!important;padding:8px 16px;border-radius:10px;font-weight:700;font-size:14px;text-decoration:none}
+
+  /* HERO */
+  header{padding:72px 0 56px;background:radial-gradient(800px 400px at 70% -10%,rgba(45,212,191,.12),transparent),radial-gradient(600px 300px at 20% 0,rgba(96,165,250,.10),transparent)}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(45,212,191,.12);border:1px solid rgba(45,212,191,.4);color:var(--accent);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600}
+  .dot{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:46px;line-height:1.15;margin:18px 0 10px;font-weight:800}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:18px;max-width:640px}
+  .herostats{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 22px}
+  .stat b{font-size:22px;display:block}
+  .stat span{color:var(--muted);font-size:13px}
+  .cta{display:inline-flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+  .btn{padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:15px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-p{background:var(--grad);color:#08101c}
+  .btn-s{border:1px solid var(--border);color:var(--text);background:var(--card)}
+
+  /* SECTIONS */
+  section{padding:56px 0}
+  .kicker{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  h2{font-size:30px;margin:8px 0 26px;font-weight:800}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px}
+
+  /* FILTER */
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .chip{padding:7px 16px;border-radius:999px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:13px;font-weight:600;transition:all .2s}
+  .chip.on{background:var(--grad);color:#08101c;border-color:transparent}
+
+  /* PROJECT CARD */
+  .proj{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s,border-color .2s;display:flex;flex-direction:column}
+  .proj:hover{transform:translateY(-4px);border-color:var(--accent)}
+  .thumb{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative}
+  .badge{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;letter-spacing:.5px}
+  .pbody{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+  .pbody h3{font-size:17px;margin-bottom:6px}
+  .pbody p{color:var(--muted);font-size:14px;flex:1}
+  .tech{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+  .tech span{font-size:11px;background:var(--card2);border:1px solid var(--border);color:var(--accent2);padding:3px 9px;border-radius:6px;font-weight:600}
+  .plinks{display:flex;gap:10px}
+  .plinks a{text-decoration:none;font-size:13px;font-weight:700;padding:7px 14px;border-radius:9px}
+  .live{background:var(--grad);color:#08101c}
+  .code{border:1px solid var(--border);color:var(--muted)}
+
+  /* SERVICES */
+  .svc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+  .svc h3{font-size:17px;margin-bottom:8px}
+  .svc .price{color:var(--accent);font-weight:800;font-size:20px;margin-bottom:6px}
+  .svc p{color:var(--muted);font-size:14px}
+  .svc .days{margin-top:12px;font-size:12px;color:var(--accent2);font-weight:700}
+
+  /* HACKATHONS */
+  .hacks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .hack{background:var(--card);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:12px;padding:14px 16px}
+  .hack b{font-size:14px;display:block}
+  .hack span{color:var(--muted);font-size:12px}
+
+  /* CONTACT */
+  .contact{background:linear-gradient(135deg,rgba(45,212,191,.10),rgba(96,165,250,.10));border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center}
+  .contact h2{margin-top:6px}
+  .contact p{color:var(--muted);max-width:520px;margin:0 auto 24px}
+  .cbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:13px;text-align:center}
+
+  @media(max-width:640px){
+    h1{font-size:32px}
+    .navlinks{display:none}
+    .contact{padding:26px 18px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav">
+    <div class="logo">Aditya Mehra</div>
+    <div class="navlinks">
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#wins">Hackathon Wins</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="navbtn">Hire Me</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="pill"><span class="dot"></span> Available for freelance work</span>
+    <h1>Full-Stack & AI Developer.<br><span class="g">I build it, deploy it, and you click it.</span></h1>
+    <p class="sub">I'm Aditya Mehra from Mumbai. Everything below is <b>live and deployed</b> — no mockups, no screenshots-only portfolio. E-commerce systems, AI chatbots & assistants, mobile apps, SaaS dashboards. Fast shipping, daily updates, clean code.</p>
+    <div class="herostats">
+      <div class="stat"><b>12+</b><span>Live deployed projects</span></div>
+      <div class="stat"><b>4</b><span>Hackathon builds (SIH, Schneider…)</span></div>
+      <div class="stat"><b>Full-time</b><span>Availability · 30+ hrs/week</span></div>
+      <div class="stat"><b>Fast</b><span>10-page site in 2 days</span></div>
+    </div>
+    <div class="cta">
+      <a href="#projects" class="btn btn-p">See Live Projects</a>
+      <a href="#contact" class="btn btn-s">Start a Project</a>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="kicker">Portfolio</div>
+    <h2>Live Projects — click any demo</h2>
+    <div class="chips">
+      <div class="chip on" data-f="all">All</div>
+      <div class="chip" data-f="ai">AI & Automation</div>
+      <div class="chip" data-f="ecom">E-Commerce</div>
+      <div class="chip" data-f="saas">SaaS & Dashboards</div>
+      <div class="chip" data-f="mobile">Mobile</div>
+    </div>
+    <div class="grid" id="pgrid">
+
+      <!-- ✏️ To add/remove a project: copy one <div class="proj"> block and edit text -->
+
+      <div class="proj" data-cat="ecom">
+        <div class="thumb" style="background:linear-gradient(135deg,#0d1b3e,#009688)">🛒<span class="badge">E-COMMERCE</span></div>
+        <div class="pbody">
+          <h3>OrderPilot</h3>
+          <p>Full-stack e-commerce order management — customers browse, order & track; admin handles inventory, orders & analytics in real time.</p>
+          <div class="tech"><span>React 18</span><span>Express</span><span>Vercel Serverless</span><span>SQLite</span></div>
+          <div class="plinks"><a class="live" href="https://orderpilot-ten.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ai">
+        <div class="thumb" style="background:linear-gradient(135deg,#062a3a,#00bfa5)">🤖<span class="badge">AI</span></div>
+        <div class="pbody">
+          <h3>AIops</h3>
+          <p>AI-powered operations assistant — monitors operations, surfaces insights and automates business workflows with interactive dashboards.</p>
+          <div class="tech"><span>TypeScript</span><span>AI APIs</span><span>Dashboards</span><span>Automation</span></div>
+          <div class="plinks"><a class="live" href="https://aiops-psi.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/matricphase-dot/aiops" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ai">
+        <div class="thumb" style="background:linear-gradient(135deg,#12053e,#7e22ce)">💬<span class="badge">AI TOOL</span></div>
+        <div class="pbody">
+          <h3>LinkedIn Content Generator</h3>
+          <p>AI tool that drafts, improves and schedules professional LinkedIn posts — content generation for personal brands.</p>
+          <div class="tech"><span>TypeScript</span><span>AI Generation</span><span>Content</span></div>
+          <div class="plinks"><a class="live" href="https://linkedin-content-two.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ai">
+        <div class="thumb" style="background:linear-gradient(135deg,#0a2a1a,#20b26b)">🛡️<span class="badge">AI</span></div>
+        <div class="pbody">
+          <h3>ComplyGuard</h3>
+          <p>AI compliance checker for social media content — flags risky posts before you publish them.</p>
+          <div class="tech"><span>TypeScript</span><span>AI Moderation</span></div>
+          <div class="plinks"><a class="live" href="https://complyguard-mu.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ai">
+        <div class="thumb" style="background:linear-gradient(135deg,#3a1a05,#e53935)">🎯<span class="badge">AI · SALES</span></div>
+        <div class="pbody">
+          <h3>LeadRocket</h3>
+          <p>AI lead-generation tool — find and qualify sales leads automatically.</p>
+          <div class="tech"><span>TypeScript</span><span>AI</span><span>Lead Gen</span></div>
+          <div class="plinks"><a class="live" href="https://leadrocket-xi.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ecom">
+        <div class="thumb" style="background:linear-gradient(135deg,#4a146e,#d6336c)">🛍️<span class="badge">E-COMMERCE</span></div>
+        <div class="pbody">
+          <h3>E-Commerce Storefront</h3>
+          <p>Online store with product catalog, search, cart and a complete checkout flow. Deployed and live.</p>
+          <div class="tech"><span>TypeScript</span><span>React</span><span>Cart & Checkout</span></div>
+          <div class="plinks"><a class="live" href="https://ecommerce-swart-psi.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="saas">
+        <div class="thumb" style="background:linear-gradient(135deg,#1a1040,#3f51b5)">📊<span class="badge">SAAS</span></div>
+        <div class="pbody">
+          <h3>Contextmatics</h3>
+          <p>B2B SaaS platform, deployed and live.</p>
+          <div class="tech"><span>TypeScript</span><span>SaaS</span></div>
+          <div class="plinks"><a class="live" href="https://contextmatics.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="saas">
+        <div class="thumb" style="background:linear-gradient(135deg,#032a2a,#0e7490)">📈<span class="badge">DASHBOARD</span></div>
+        <div class="pbody">
+          <h3>LinkedIn Post Dashboard</h3>
+          <p>Dashboard that generates and manages LinkedIn posts — content pipeline with preview.</p>
+          <div class="tech"><span>JavaScript</span><span>Dashboards</span><span>AI Posts</span></div>
+          <div class="plinks"><a class="live" href="https://dashboard-beryl-omega.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="saas">
+        <div class="thumb" style="background:linear-gradient(135deg,#101a3a,#2563eb)">🎛️<span class="badge">SAAS ADMIN</span></div>
+        <div class="pbody">
+          <h3>Resonate Admin</h3>
+          <p>Admin control panel for Resonate, my SaaS product — user & content management.</p>
+          <div class="tech"><span>TypeScript</span><span>Admin Panel</span><span>SaaS</span></div>
+          <div class="plinks"><a class="live" href="https://admin-resonate.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/matricphase-dot/resonateadmin" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="ai">
+        <div class="thumb" style="background:linear-gradient(135deg,#78350f,#ea580c)">🎓<span class="badge">EDTECH · AI</span></div>
+        <div class="pbody">
+          <h3>LectureLens</h3>
+          <p>Turns lectures into structured notes — students capture lecture audio, AI organizes it into clean summaries. Next.js 14.</p>
+          <div class="tech"><span>Next.js 14</span><span>AI Summarization</span><span>EdTech</span></div>
+          <div class="plinks"><a class="live" href="https://lecturelenss.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="saas">
+        <div class="thumb" style="background:linear-gradient(135deg,#1e1b4b,#6366f1)">🧪<span class="badge">DEV TOOL · ML</span></div>
+        <div class="pbody">
+          <h3>Heisenbug</h3>
+          <p>Classifies flaky software tests by CAUSE using differential execution over forked sandbox state (Nebius build).</p>
+          <div class="tech"><span>Python</span><span>ML</span><span>DevTools</span></div>
+          <div class="plinks"><a class="live" href="https://heisenbug-aditya-mehras-projects.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/matricphase-dot/heisenbug" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="mobile">
+        <div class="thumb" style="background:linear-gradient(135deg,#1a1a40,#3f51b5)">📱<span class="badge">MOBILE · FLUTTER</span></div>
+        <div class="pbody">
+          <h3>Vasooli — GST Invoicing App</h3>
+          <p>Mobile app for Indian freelancers: GST-correct invoicing + UPI payment tracking, built for Indian tax rules.</p>
+          <div class="tech"><span>Flutter</span><span>Dart</span><span>Serverpod 4</span><span>UPI / GST</span></div>
+          <div class="plinks"><a class="code" href="https://github.com/matricphase-dot/vasooli-gst-invoicing" target="_blank">View Code ↗</a></div>
+        </div>
+      </div>
+
+      <div class="proj" data-cat="saas">
+        <div class="thumb" style="background:linear-gradient(135deg,#0d1b3e,#0284c7)">🤝<span class="badge">PLATFORM</span></div>
+        <div class="pbody">
+          <h3>IBF Innovator</h3>
+          <p>Platform connecting students with founders — mentorship and opportunity bridge.</p>
+          <div class="tech"><span>TypeScript</span><span>Platform</span></div>
+          <div class="plinks"><a class="live" href="https://ibfinnovator-ai.vercel.app" target="_blank">Live Demo ↗</a><a class="code" href="https://github.com/AA7304-MEH" target="_blank">GitHub</a></div>
+        </div>
+      </div>
+
+    </div>
+    <p style="margin-top:18px;color:var(--muted);font-size:14px">+ hackathon builds: Samvedna · UrjaSetu AI · ContractLens · Puppet House — full code at <a href="https://github.com/AA7304-MEH" target="_blank" style="color:var(--accent)">github.com/AA7304-MEH</a></p>
+  </div>
+</section>
+
+<section id="services" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="kicker">Services</div>
+    <h2>What I can build for you</h2>
+    <div class="grid">
+      <div class="svc"><h3>💬 AI Chatbot for Your Website</h3><div class="price">from ₹7,999</div><p>Trained on your business info. Answers customers 24/7, captures leads, books appointments.</p><div class="days">⚡ 7-day delivery</div></div>
+      <div class="svc"><h3>📲 WhatsApp Booking Bot</h3><div class="price">from ₹9,999</div><p>Auto-replies to enquiries, takes bookings, sends you every lead instantly. For salons, clinics, classes, shops.</p><div class="days">⚡ 5-day delivery</div></div>
+      <div class="svc"><h3>🌐 Advanced 10-Page Website</h3><div class="price">from ₹14,999</div><p>Premium animated design, SEO-ready, contact forms, WhatsApp button, deployed on your domain.</p><div class="days">⚡ 2-day delivery (after content)</div></div>
+      <div class="svc"><h3>📱 Cross-Platform Mobile App</h3><div class="price">from ₹24,999</div><p>Android + iOS from one codebase: up to 8 screens, backend, notifications, store-ready build.</p><div class="days">⚡ 7-day delivery</div></div>
+      <div class="svc"><h3>🚀 SaaS / Web App MVP</h3><div class="price">from ₹44,999</div><p>Your startup idea → live product: auth, dashboard, database, payments, admin panel.</p><div class="days">⚡ 7-day delivery (scoped v1)</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="wins">
+  <div class="wrap">
+    <div class="kicker">Recognition</div>
+    <h2>Hackathon Wins & Selected Builds</h2>
+    <div class="hacks">
+      <div class="hack"><b>🏆 Samvedna</b><span>Real-time trauma triage — Smart India Hackathon (SIH26093, MoSJE)</span></div>
+      <div class="hack"><b>⚡ UrjaSetu AI</b><span>Autonomous energy intelligence — Schneider Electric Yuva Yodha 2026</span></div>
+      <div class="hack"><b>📜 ContractLens</b><span>Agentic AI contract-intelligence agent — Agentic AI Hackathon 2026</span></div>
+      <div class="hack"><b>🎭 Puppet House</b><span>Real-time AI social strategy game — Nexconn Build Challenge</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <div class="kicker">Next Step</div>
+      <h2>Have an idea? Let's ship it.</h2>
+      <p>Tell me what you need — I reply within a few hours, give you a fixed price and timeline, and send daily progress updates while I build.</p>
+      <div class="cbtns">
+        <a class="btn btn-p" href="/cdn-cgi/l/email-protection#51303035382528303c3439233063696811363c30383d7f323e3c">✉️ Email Me</a>
+        <a class="btn btn-s" href="https://wa.me/917304334137">💬 WhatsApp · +91 73043 34137</a>
+        <a class="btn btn-s" href="https://github.com/AA7304-MEH" target="_blank">🐙 GitHub</a>
+      </div>
+      <p style="margin-top:18px;font-size:14px;color:var(--muted)"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="147575707d606d7579717c6675262c2d547379757d783a777b79">[email&#160;protected]</a> · +91 73043 34137 · Mumbai, India — replies within a few hours</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Aditya Mehra · Full-Stack & AI Developer · Mumbai, India</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // project filter
+  document.querySelectorAll('.chip').forEach(function(ch){
+    ch.addEventListener('click', function(){
+      document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on')});
+      ch.classList.add('on');
+      var f = ch.dataset.f;
+      document.querySelectorAll('.proj').forEach(function(p){
+        p.style.display = (f==='all' || p.dataset.cat===f) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a61fcfce78b4c053',t:'MTc5NTkzNjQyNw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a61fcfce78b4c053',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
